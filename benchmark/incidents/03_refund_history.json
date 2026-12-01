@@ -1,0 +1,6 @@
+{
+  "id": "03_refund_history",
+  "title": "Reembolso parcial excede el saldo disponible",
+  "description": "Un pedido pagado por 10000 centavos ya tenía 7000 reembolsados. Una solicitud posterior de 5000 devolvió otros 5000, aunque solo quedaban 3000 disponibles. Cada devolución debe limitarse al saldo restante del pago y conservar las validaciones de importes negativos e historial inválido.",
+  "target_test_file": "tests/test_refund_history.py"
+}

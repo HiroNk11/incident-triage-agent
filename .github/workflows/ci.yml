@@ -1,0 +1,45 @@
+name: Python CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    env:
+      PYTHONUTF8: '1'
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+      OPENAI_API_KEY: ''
+      API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      - name: Install locked dependencies and package
+        run: |
+          python -m pip install -r requirements.lock.txt
+          python -m pip install --no-deps -e .
+          python -m pip check
+      - name: Run complete test suite without API credentials
+        run: python -m pytest -q -ra
+      - name: Verify offline benchmark outcomes
+        run: |
+          python -m benchmark.evaluate --offline --log-root logs/ci
+          python -c "import json,pathlib; p=next(pathlib.Path('logs/ci/benchmarks').glob('*.json')); r=json.loads(p.read_text()); assert r['offline'] and len(r['results']) == 10; assert all(x['metadata']['evaluation_success'] and x['input_tokens'] == x['output_tokens'] == 0 for x in r['results'])"

@@ -1,0 +1,6 @@
+{
+  "id": "02_shipping_threshold",
+  "title": "Se cobra envío al alcanzar el mínimo anunciado",
+  "description": "Soporte recibió un reclamo por un pedido de exactamente 5000 centavos al que se agregaron 500 de envío. La política comercial ofrece envío gratis a partir de 5000 centavos, inclusive. Los pedidos por debajo de ese monto deben seguir pagando 500.",
+  "target_test_file": "tests/test_shipping_threshold.py"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "01_item_quantities",
+  "title": "Subtotal incorrecto al comprar varias unidades",
+  "description": "QA detectó que un carrito con tres unidades de un artículo de 1000 centavos y dos de otro de 250 muestra 1250 centavos. El subtotal esperado es 3500. Los pedidos con una sola unidad por artículo parecen funcionar. Revisar el cálculo sin cambiar las reglas de validación de ítems.",
+  "target_test_file": "tests/test_item_quantities.py"
+}

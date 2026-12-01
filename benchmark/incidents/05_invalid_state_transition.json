@@ -1,0 +1,6 @@
+{
+  "id": "05_invalid_state_transition",
+  "title": "Se aceptan acciones sobre pedidos sin pago confirmado",
+  "description": "El sistema permite cancelar un pedido DRAFT y reembolsar uno CANCELLED sin informar un error de dominio. Solo PAID permite cancelar, y solo PAID o SHIPPED permiten reembolsar. Cualquier otro par de estado y acción, incluidos valores desconocidos o acciones repetidas, debe producir InvalidTransition.",
+  "target_test_file": "tests/test_invalid_state_transition.py"
+}

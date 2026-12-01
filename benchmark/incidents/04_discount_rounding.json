@@ -1,0 +1,6 @@
+{
+  "id": "04_discount_rounding",
+  "title": "Cupón decimal produce un descuento inconsistente",
+  "description": "QA observa un descuento de 2 centavos para dos unidades de 5 centavos con un cupón de 12.5%, cuando corresponde 1 centavo. La política calcula el descuento sobre el subtotal completo y redondea una sola vez al centavo más cercano; los empates se redondean hacia arriba. Los porcentajes son decimales entre 0 y 100 inclusive.",
+  "target_test_file": "tests/test_discount_rounding.py"
+}
