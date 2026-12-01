@@ -1,5 +1,7 @@
 # Incident Triage Agent
 
+[English](README.md) · [Español](README.es.md)
+
 A Python 3.11+ MVP for investigating order-processing incidents, proposing a narrowly scoped patch and checking it with independent pytest execution. It compares an explicit tool-using agent loop with a **single-shot baseline** using the same configurable model and total token budget.
 
 Built with the official OpenAI SDK, Pydantic and pytest. No agent framework. The complete test suite and scripted benchmark run offline without an API key.
