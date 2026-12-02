@@ -128,6 +128,7 @@ For live experiments, report per-incident outcomes, repetitions, model, actual S
 Offline commands do not require credentials. To opt into actual model calls, set environment variables in your terminal:
 
 ```powershell
+$env:USE_REAL_LLM = "true"
 $env:LLM_PROVIDER = "openai"
 $env:LLM_MODEL = "gpt-4.1-mini"
 # Set OPENAI_API_KEY to your own key outside tracked files.
@@ -138,7 +139,8 @@ python -m benchmark.evaluate --incident 04_discount_rounding.json --mode all
 triage benchmark/incidents/03_refund_history.json
 ```
 
-On POSIX shells, use `export LLM_PROVIDER=openai`, `export LLM_MODEL=gpt-4.1-mini` and configure `OPENAI_API_KEY` in your shell/secret manager. Standard `OPENAI_API_KEY` takes precedence over legacy `API_KEY`. An absent key produces a configuration error before the client is created. No live calls were made for this publication.
+On POSIX shells, use `export USE_REAL_LLM=true
+export LLM_PROVIDER=openai`, `export LLM_MODEL=gpt-4.1-mini` and configure `OPENAI_API_KEY` in your shell/secret manager. Standard `OPENAI_API_KEY` takes precedence over legacy `API_KEY`. An absent key produces a configuration error before the client is created. No live calls were made for this publication.
 
 The selected model must support tool calling and Structured Outputs. The adapter uses the official SDK's Chat Completions interface with **no implicit SDK retries**. `.env.example` documents variables with an empty key; `.env` files are not loaded automatically.
 
@@ -170,3 +172,9 @@ Before a model call, a conservative UTF-8 byte estimate plus protocol margin res
 `.gitignore` excludes virtual environments, bytecode, pytest caches, editable-install metadata, `.env` files, local logs/benchmark outputs, build files and coverage artifacts. Only the empty-key `.env.example` is published. The reviewed benchmark summary in `docs/` is intentional evidence; raw local run logs/workspaces remain untracked.
 
 The isolated project's tests exercise the intentionally broken fixtures. Run `python -m pytest` from the root; running pytest recursively on every fixture without the configured `testpaths` would collect deliberately faulty examples outside the main suite.
+
+## FinOps / Costos
+
+[Default-safe external services, offline operation and hosting limits / Proveedores externos, ejecución offline y límites de hosting](FINOPS.md).
+
+Explicit billing opt-in / Habilitación explícita de consumo: `USE_REAL_LLM=true`. Without it, CLI and benchmark use the offline oracle; setting an API key alone is insufficient. / Sin este flag se usa el oráculo offline; una API key sola no habilita consumo.

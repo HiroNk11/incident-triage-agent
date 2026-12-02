@@ -46,8 +46,10 @@ def markdown(report: EvaluationReport) -> str:
     return "\n".join(lines) + "\n"
 
 
-def evaluate(*, runs=1, incident=None, mode="all", offline=False, log_root=Path("logs"),
+def evaluate(*, runs=1, incident=None, mode="all", offline=None, log_root=Path("logs"),
              max_iterations=15, token_budget=100000) -> tuple[EvaluationReport, Path, Path]:
+    if offline is None:
+        offline = os.getenv("USE_REAL_LLM", "false") != "true"
     if runs < 1 or mode not in {"all", "agent", "baseline"}:
         raise ValueError("Invalid repetitions or mode")
     if max_iterations < 1 or token_budget < 1:
@@ -96,7 +98,7 @@ def main():
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--incident")
     parser.add_argument("--mode", choices=["all", "agent", "baseline"], default="all")
-    parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--offline", action="store_true", default=None)
     parser.add_argument("--log-root", type=Path, default=Path("logs"))
     parser.add_argument("--max-iterations", type=int, default=15)
     parser.add_argument("--token-budget", type=int, default=100000)

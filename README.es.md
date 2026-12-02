@@ -106,6 +106,7 @@ Para comparar modelos reales, registrar resultados por incidente, repeticiones, 
 ## Modo OpenAI opcional
 
 ```powershell
+$env:USE_REAL_LLM = "true"
 $env:LLM_PROVIDER = "openai"
 $env:LLM_MODEL = "gpt-4.1-mini"
 # Configurar OPENAI_API_KEY fuera de archivos versionados.
@@ -136,3 +137,9 @@ Antes de llamar al modelo se reserva capacidad mediante estimación UTF-8 conser
 [CI](https://github.com/HiroNk11/incident-triage-agent/actions/workflows/ci.yml) ejecuta pytest y comprueba los diez resultados offline en Python 3.11–3.13 con credenciales vacías. `.gitignore` excluye entornos, bytecode, cachés, `.env`, logs, workspaces, builds y cobertura. El resumen revisado de `docs/` es evidencia intencional. Ejecutar pytest desde la raíz con su `testpaths`; recopilar recursivamente todos los fixtures incluiría ejemplos deliberadamente defectuosos.
 
 Esta guía cubre el uso y las limitaciones del MVP en español; los reportes técnicos e identificadores conservan sus nombres originales.
+
+## FinOps / Costos
+
+[Default-safe external services, offline operation and hosting limits / Proveedores externos, ejecución offline y límites de hosting](FINOPS.md).
+
+Explicit billing opt-in / Habilitación explícita de consumo: `USE_REAL_LLM=true`. Without it, CLI and benchmark use the offline oracle; setting an API key alone is insufficient. / Sin este flag se usa el oráculo offline; una API key sola no habilita consumo.

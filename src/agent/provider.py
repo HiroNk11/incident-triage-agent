@@ -4,6 +4,8 @@ import os
 
 class OpenAIProvider:
     def __init__(self):
+        if os.getenv("USE_REAL_LLM", "false") != "true":
+            raise ValueError("Live API calls require USE_REAL_LLM=true")
         if os.getenv("LLM_PROVIDER", "openai") != "openai":
             raise ValueError("This MVP supports LLM_PROVIDER=openai")
         from openai import OpenAI
