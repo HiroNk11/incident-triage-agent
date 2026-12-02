@@ -21,6 +21,7 @@ jobs:
       matrix:
         python-version: ['3.11', '3.12', '3.13']
     env:
+      USE_REAL_LLM: 'false'
       PYTHONUTF8: '1'
       PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
       OPENAI_API_KEY: ''
