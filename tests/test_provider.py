@@ -104,3 +104,21 @@ def test_default_evaluation_is_offline_even_with_ambient_key(monkeypatch, tmp_pa
     report, _, _ = evaluate(incident="01_item_quantities.json", mode="baseline", log_root=tmp_path)
     assert report.offline
     assert all(r.input_tokens == r.output_tokens == 0 for r in report.results)
+
+
+def test_cli_defaults_to_offline_without_benchmark_import(monkeypatch, tmp_path):
+    import sys
+    import json
+    from agent import cli
+    from agent.fixtures import BENCHMARK
+    monkeypatch.delenv("USE_REAL_LLM", raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key-not-real")
+    monkeypatch.setattr(cli, "OpenAIProvider", lambda: pytest.fail("Unexpected live client"))
+    # A console entry point need not have the checkout root on sys.path.
+    monkeypatch.setitem(sys.modules, "benchmark", None)
+    monkeypatch.setattr(sys, "argv", ["triage", str(BENCHMARK / "incidents/01_item_quantities.json"), "--logs", str(tmp_path / "runs")])
+    with pytest.raises(SystemExit) as exit_info:
+        cli.main()
+    assert exit_info.value.code == 0
+    report = json.loads(next((tmp_path / "runs").glob("*.json")).read_text(encoding="utf-8"))
+    assert report["input_tokens"] == report["output_tokens"] == 0

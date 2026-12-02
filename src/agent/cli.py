@@ -19,7 +19,7 @@ def main():
     parser.add_argument("--token-budget", type=int, default=100000)
     args = parser.parse_args()
     incident = IncidentReport.model_validate_json(args.incident.read_text(encoding="utf-8"))
-    from benchmark.offline import OfflineProvider
+    from agent.offline import OfflineProvider
     provider = OpenAIProvider() if os.getenv("USE_REAL_LLM", "false") == "true" else OfflineProvider()
     import uuid
     workspace = args.logs.parent / "workspaces" / uuid.uuid4().hex
